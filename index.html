@@ -1,0 +1,751 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript External File</title>
+</head>
+<body>
+
+    <h1>Welcome to My Website</h1>
+
+    <script src="script.js"></script>
+
+</body>
+</html> -->
+
+
+
+<!-- Task 44 — Events: Link -->
+
+
+<!-- <!DOCTYPE html>
+<html>
+<body>
+
+<a href="https://google.com" id="myLink">Visit Google</a>
+
+<script>
+var link = document.getElementById("myLink");
+
+link.addEventListener("click", function(event) {
+    event.preventDefault();
+
+    alert("You clicked the link!");
+});
+</script>
+
+</body>
+</html> -->
+
+
+<!-- Task 45 — Events: Button -->
+ <!-- <!DOCTYPE html>
+<html>
+<body>
+
+<p id="message">Old Message</p>
+
+<button onclick="changeText()">Click Me</button>
+
+<script>
+function changeText() {
+    document.getElementById("message").innerHTML =
+        "Welcome to JavaScript!";
+}
+</script>
+
+</body>
+</html> -->
+
+<!-- Mini-Assignment A — Restaurant Ordering System -->
+<!-- 
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Restaurant Menu</h2>
+
+<p>1. Biryani - Rs.250</p>
+<p>2. Burger - Rs.300</p>
+<p>3. Pizza - Rs.800</p>
+
+<button onclick="orderFood()">Start Ordering</button>
+<button onclick="showSummary()">Final Order</button>
+
+<h3 id="result"></h3>
+
+<script>
+var total = 0;
+var orders = [];
+
+function orderFood() {
+    var choice;
+
+    while (true) {
+        choice = Number(prompt(
+            "1 Biryani = 250\n2 Burger = 300\n3 Pizza = 800\n0 Finish"
+        ));
+
+        if (choice === 0) {
+            break;
+        }
+
+        var price;
+        var food;
+
+        switch (choice) {
+            case 1:
+                food = "Biryani";
+                price = 250;
+                break;
+
+            case 2:
+                food = "Burger";
+                price = 300;
+                break;
+
+            case 3:
+                food = "Pizza";
+                price = 800;
+                break;
+
+            default:
+                alert("Invalid Selection");
+                continue;
+        }
+
+        orders.push(food + " - Rs." + price);
+        total += price;
+    }
+}
+
+function showSummary() {
+    document.getElementById("result").innerHTML =
+        orders.join("<br>") + "<br>Total: Rs." + total;
+}
+</script>
+
+</body>
+</html> -->
+
+
+<!-- Part 2: Events, Forms & DOM Manipulation -->
+ <!-- Task 46 — Mouse Events -->
+
+ <!-- <!DOCTYPE html>
+<html>
+<body>
+
+<div id="box" style="width:200px;height:100px;background:blue;">
+</div>
+
+<script>
+var box = document.getElementById("box");
+
+box.onmouseover = function() {
+    box.style.backgroundColor = "red";
+};
+
+box.onmouseout = function() {
+    box.style.backgroundColor = "blue";
+};
+</script>
+
+</body>
+</html> -->
+<!-- Task 47 — Live Input -->
+ <!-- <!DOCTYPE html>
+<html>
+<body>
+
+<input type="text" id="name" placeholder="Enter Name">
+
+<p id="output"></p>
+
+<script>
+var input = document.getElementById("name");
+
+input.oninput = function() {
+    document.getElementById("output").innerHTML = input.value;
+};
+</script>
+
+</body>
+</html> -->
+
+<!-- Task 48 — Focus & Blur -->
+ <!-- <!DOCTYPE html>
+<html>
+<body>
+
+<input type="text" id="name" placeholder="Enter Name">
+
+<p id="error"></p>
+
+<script>
+var input = document.getElementById("name");
+
+input.onfocus = function() {
+    input.style.border = "2px solid green";
+};
+
+input.onblur = function() {
+    if (input.value === "") {
+        document.getElementById("error").innerHTML =
+            "Name is required";
+    } else {
+        document.getElementById("error").innerHTML = "";
+    }
+};
+</script>
+
+</body>
+</html> -->
+
+<!-- Task 49 — Reading Field Values -->
+ <!-- <!DOCTYPE html>
+<html>
+<body>
+
+<form id="myForm">
+
+<input type="text" id="name" placeholder="Name"><br><br>
+
+<input type="email" id="email" placeholder="Email"><br><br>
+
+<input type="password" id="password" placeholder="Password"><br><br>
+
+<button type="submit">Submit</button>
+
+</form>
+
+<script>
+document.getElementById("myForm").onsubmit = function(event) {
+    event.preventDefault();
+
+    var name = document.getElementById("name").value;
+    var email = document.getElementById("email").value;
+    var password = document.getElementById("password").value;
+
+    console.log(name);
+    console.log(email);
+    console.log(password);
+};
+</script>
+
+</body>
+</html> -->
+
+<!-- Task 50 — Setting Field Values -->
+ <!-- <!DOCTYPE html>
+<html>
+<body>
+
+<input type="text" id="name" placeholder="Enter Name">
+
+<button onclick="updateName()">Update Name</button>
+
+<script>
+function updateName() {
+    document.getElementById("name").value = "Sufiyan";
+}
+</script>
+
+</body>
+</html> -->
+
+<!-- Mini-Assignment B — Interactive Registration Form -->
+ <!-- <!DOCTYPE html>
+<html>
+<body>
+
+<h2>Registration Form</h2>
+
+<form id="myForm">
+
+<input type="text" id="name" placeholder="Enter Name"><br>
+<p id="preview"></p>
+<p id="nameError"></p>
+
+<input type="email" id="email" placeholder="Enter Email"><br><br>
+
+<input type="password" id="password" placeholder="Enter Password"><br><br>
+
+<button type="submit">Register</button>
+<button type="reset">Reset</button>
+
+</form>
+
+<h3 id="result"></h3>
+
+<script>
+var nameInput = document.getElementById("name");
+
+nameInput.oninput = function() {
+    document.getElementById("preview").innerHTML =
+        "Your Name: " + nameInput.value;
+};
+
+nameInput.onfocus = function() {
+    nameInput.style.border = "2px solid green";
+};
+
+nameInput.onblur = function() {
+    if (nameInput.value.trim() === "") {
+        document.getElementById("nameError").innerHTML =
+            "Name is required";
+    } else {
+        document.getElementById("nameError").innerHTML = "";
+    }
+};
+
+document.getElementById("myForm").onsubmit = function(event) {
+    event.preventDefault();
+
+    var name = nameInput.value;
+    var email = document.getElementById("email").value;
+    var password = document.getElementById("password").value;
+
+    document.getElementById("result").innerHTML =
+        "Name: " + name + "<br>" +
+        "Email: " + email + "<br>" +
+        "Password: " + "*".repeat(password.length);
+};
+
+document.getElementById("myForm").onreset = function() {
+    document.getElementById("preview").innerHTML = "";
+    document.getElementById("nameError").innerHTML = "";
+    document.getElementById("result").innerHTML = "";
+};
+</script>
+
+</body>
+</html> -->
+
+<!-- Part 3: DOM Manipulation & Dynamic Elements -->
+ <!-- Task 51 — Reading & Setting Paragraph Text -->
+  <!-- <!DOCTYPE html>
+<html>
+<body>
+
+<p id="para">Hello JavaScript</p>
+
+<button onclick="changeText()">Change Text</button>
+
+<script>
+var paragraph = document.getElementById("para");
+
+console.log(paragraph.innerHTML);
+
+function changeText() {
+    paragraph.innerHTML = "Text Updated Successfully";
+}
+</script>
+
+</body>
+</html> -->
+
+<!-- Task 52 — Multiple Paragraphs -->
+ <!-- <!DOCTYPE html>
+<html>
+<body>
+
+<p id="p1">First Paragraph</p>
+<p id="p2">Second Paragraph</p>
+<p id="p3">Third Paragraph</p>
+
+<button onclick="updateText()">Update</button>
+
+<script>
+var paragraphs = document.getElementsByTagName("p");
+
+console.log(paragraphs[0].innerHTML);
+console.log(paragraphs[1].innerHTML);
+console.log(paragraphs[2].innerHTML);
+
+function updateText() {
+    paragraphs[1].innerHTML = "Second Paragraph Updated";
+}
+</script>
+
+</body>
+</html> -->
+<!-- Task 53 — The DOM -->
+ <!-- <!DOCTYPE html>
+<html>
+<body>
+
+<h1 id="heading">My Website</h1>
+
+<p>Paragraph One</p>
+<p>Paragraph Two</p>
+
+<script>
+var heading = document.getElementById("heading");
+
+console.log(heading.innerHTML);
+
+var paragraphs = document.getElementsByTagName("p");
+
+console.log(paragraphs[0].innerHTML);
+console.log(paragraphs[1].innerHTML);
+</script>
+
+</body>
+</html> -->
+
+<!-- Task 54 — Finding Children -->
+ <!-- <!DOCTYPE html>
+<html>
+<body>
+
+<div id="parent">
+
+    <p>Ali</p>
+    <p>Bilal</p>
+    <p>Ahmed</p>
+
+</div>
+
+<script>
+var parent = document.getElementById("parent");
+
+var children = parent.children;
+
+for (var i = 0; i < children.length; i++) {
+    console.log(children[i].innerHTML);
+}
+</script>
+
+</body>
+</html> -->
+
+<!-- Task 55 — Finding Siblings -->
+
+<!-- <!DOCTYPE html>
+<html>
+<body>
+
+<ul>
+    <li>Apple</li>
+    <li id="selected">Banana</li>
+    <li>Mango</li>
+</ul>
+
+<script>
+var item = document.getElementById("selected");
+
+console.log(item.previousElementSibling.innerHTML);
+
+console.log(item.nextElementSibling.innerHTML);
+</script>
+
+</body>
+</html> -->
+
+<!-- Mini-Assignment C — Dynamic FAQ Section -->
+ <!-- <!DOCTYPE html>
+<html>
+<body>
+
+<h2>Frequently Asked Questions</h2>
+
+<div class="faq">
+
+    <div class="question">
+        <h3 onclick="showAnswer(this)">What is HTML?</h3>
+        <p style="display:none">HTML is a markup language.</p>
+    </div>
+
+    <div class="question">
+        <h3 onclick="showAnswer(this)">What is CSS?</h3>
+        <p style="display:none">CSS is used for styling.</p>
+    </div>
+
+    <div class="question">
+        <h3 onclick="showAnswer(this)">What is JavaScript?</h3>
+        <p style="display:none">JavaScript adds functionality.</p>
+    </div>
+
+</div>
+
+<script>
+function showAnswer(question) {
+
+    var parent = question.parentElement;
+
+    var answer = parent.children[1];
+
+    if (answer.style.display === "none") {
+        answer.style.display = "block";
+    } else {
+        answer.style.display = "none";
+    }
+
+    console.log(parent);
+    console.log(parent.nextElementSibling);
+}
+</script>
+
+</body>
+</html> -->
+
+<!-- Part 4: DOM Manipulation & Dynamic Content -->
+<!-- Task 56 — Finding Parents -->
+ <!-- <!DOCTYPE html>
+<html>
+<body>
+
+<div id="grandparent">
+
+    <section id="parent">
+
+        <p id="child">Hello World</p>
+
+    </section>
+
+</div>
+
+<script>
+var paragraph = document.getElementById("child");
+
+console.log(paragraph.parentElement);
+
+console.log(paragraph.parentElement.parentElement);
+</script>
+
+</body>
+</html> -->
+
+<!-- Task 57 — Product Card -->
+ <!-- 
+<!DOCTYPE html>
+<html>
+<body>
+
+<div class="product">
+
+    <h2>Keyboard</h2>
+
+    <p>Price: Rs.2000</p>
+
+    <button onclick="showProduct(this)">View Product</button>
+
+</div>
+
+<script>
+function showProduct(button) {
+
+    var card = button.parentElement;
+
+    var name = card.children[0].innerHTML;
+
+    var price = card.children[1].innerHTML;
+
+    alert(name + "\n" + price);
+}
+</script>
+
+</body>
+</html> -->
+
+<!-- Task 58 — FirstChild, LastChild & ChildNodes -->
+ <!-- <!DOCTYPE html>
+<html>
+<body>
+
+<ul id="list">
+    <li>Apple</li>
+    <li>Banana</li>
+    <li>Mango</li>
+</ul>
+
+<script>
+var list = document.getElementById("list");
+
+console.log(list.firstChild);
+console.log(list.lastChild);
+
+console.log(list.childNodes);
+
+console.log(list.firstElementChild);
+console.log(list.lastElementChild);
+</script>
+
+</body>
+</html> -->
+
+<!-- Task 59 — Navigation Siblings -->
+ <!-- <!DOCTYPE html>
+<html>
+<body>
+
+<ul>
+    <li onclick="highlight(this)">Home</li>
+    <li onclick="highlight(this)">About</li>
+    <li onclick="highlight(this)">Contact</li>
+    <li onclick="highlight(this)">Services</li>
+</ul>
+
+<script>
+function highlight(item) {
+
+    var siblings = item.parentElement.children;
+
+    for (var i = 0; i < siblings.length; i++) {
+        siblings[i].style.backgroundColor = "white";
+    }
+
+    item.style.backgroundColor = "yellow";
+
+    console.log(item.previousElementSibling);
+    console.log(item.nextElementSibling);
+}
+</script>
+
+</body>
+</html> -->
+
+<!-- Task 60 — DOM Summary Practice -->
+ <!-- <!DOCTYPE html>
+<html>
+<body>
+
+<div id="parent">
+
+    <h2 id="heading">My Website</h2>
+
+    <p id="para">Old Paragraph</p>
+
+    <button onclick="updatePage()">Update Page</button>
+
+</div>
+
+<script>
+function updatePage() {
+
+    var parent = document.getElementById("parent");
+
+    var heading = parent.children[0];
+
+    var paragraph = parent.children[1];
+
+    heading.innerHTML = "Welcome to JavaScript";
+
+    paragraph.innerHTML = "DOM Updated Successfully";
+
+    console.log(parent);
+    console.log(heading.nextElementSibling);
+}
+</script>
+
+</body>
+</html> -->
+
+<!-- Mini-Assignment D — Dynamic Product Listing Page -->
+ <!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>Product Listing</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+        }
+
+        .product {
+            background: white;
+            padding: 20px;
+            width: 200px;
+            border: 1px solid gray;
+        }
+
+        button {
+            background: blue;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        #cart {
+            background: white;
+            padding: 20px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>My Products</h1>
+
+<div class="container">
+
+    <div class="product">
+        <h2>Keyboard</h2>
+        <p>Rs.2000</p>
+        <button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <h2>Mouse</h2>
+        <p>Rs.1000</p>
+        <button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <h2>Monitor</h2>
+        <p>Rs.15000</p>
+        <button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+
+</div>
+
+<div id="cart">
+
+    <h2>Cart Summary</h2>
+
+    <ul id="cartItems"></ul>
+
+    <h3 id="total">Total: Rs.0</h3>
+
+</div>
+
+<script>
+var total = 0;
+
+function addToCart(button) {
+
+    var card = button.parentElement;
+
+    var name = card.children[0].innerHTML;
+
+    var priceText = card.children[1].innerHTML;
+
+    var price = Number(priceText.replace("Rs.", ""));
+
+    var item = document.createElement("li");
+
+    item.innerHTML = name + " - Rs." + price;
+
+    document.getElementById("cartItems").appendChild(item);
+
+    total += price;
+
+    document.getElementById("total").innerHTML =
+        "Total: Rs." + total;
+
+    console.log("Parent:", card);
+    console.log("First Child:", card.firstElementChild);
+    console.log("Next Sibling:", card.nextElementSibling);
+}
+</script>
+
+</body>
+</html> -->
